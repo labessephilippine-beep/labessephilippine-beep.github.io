@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philippine Labesse — Marketing & Brand Strategy</title>
+<meta name="description" content="Philippine Labesse — Marketing digital, stratégie de marque, communication. Le produit, c'est moi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060a;
+  --bg2:#0d0d14;
+  --bg3:#12121c;
+  --white:#f0ece4;
+  --muted:rgba(240,236,228,.42);
+  --gold:#e8c547;
+  --gold2:rgba(232,197,71,.12);
+  --red:#c84b2f;
+  --border:rgba(240,236,228,.07);
+  --border2:rgba(240,236,228,.13);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,width .3s,height .3s;mix-blend-mode:difference}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(232,197,71,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.loader-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,4rem);font-weight:300;font-style:italic;color:var(--white);opacity:0;animation:fadeIn .8s .3s forwards}
+.loader-bar-wrap{width:200px;height:1px;background:rgba(240,236,228,.1)}
+.loader-bar{height:100%;background:var(--gold);width:0%;transition:width .05s}
+.loader-pct{font-size:11px;letter-spacing:.3em;color:var(--muted);opacity:0;animation:fadeIn .8s .5s forwards}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3.5rem;transition:all .5s}
+nav.scrolled{background:rgba(6,6,10,.82);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:0;animation:fadeIn 1s 2s forwards}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:10px;font-weight:600;color:var(--muted);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;transition:color .2s;position:relative;opacity:0;animation:fadeIn 1s forwards}
+.nav-links li:nth-child(1) a{animation-delay:2.1s}
+.nav-links li:nth-child(2) a{animation-delay:2.2s}
+.nav-links li:nth-child(3) a{animation-delay:2.3s}
+.nav-links li:nth-child(4) a{animation-delay:2.4s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--gold)!important;color:var(--bg)!important;padding:.5rem 1.4rem;border-radius:50px;font-weight:700!important;transition:all .3s!important;animation-delay:2.5s!important}
+.nav-cta:hover{background:var(--white)!important;transform:scale(1.05)}
+
+/* ── HERO ── */
+#hero{height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3.5rem 5rem;overflow:hidden}
+#canvas3d{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2}
+.hero-tag{font-size:10px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;opacity:0;animation:fadeUp .8s 2.4s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,10.5rem);font-weight:300;line-height:.88;margin-bottom:2.5rem;opacity:0;animation:fadeUp 1s 2.6s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-title .sub{display:block;font-size:clamp(2rem,5vw,5.5rem);color:rgba(240,236,228,.35);padding-left:4rem}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp .8s 3s forwards}
+.hero-bio{max-width:360px;font-size:14px;color:var(--muted);line-height:1.85}
+.hero-metrics{display:flex;gap:4rem}
+.metric-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;line-height:1;color:var(--white)}
+.metric-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.scroll-hint{position:absolute;right:3.5rem;bottom:5rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.75rem;opacity:0;animation:fadeIn 1s 3.5s forwards}
+.scroll-line{width:1px;height:60px;background:linear-gradient(var(--gold),transparent);animation:pulse2 2s infinite}
+.scroll-lbl{font-size:9px;letter-spacing:.3em;color:var(--muted);writing-mode:vertical-rl}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:1.25rem 0}
+.marquee-inner{display:flex;width:max-content;animation:marquee 25s linear infinite}
+.m-item{display:flex;align-items:center;gap:2.5rem;padding:0 2.5rem;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.m-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* ── SECTIONS ── */
+section{padding:10rem 3.5rem}
+.s-label{font-size:9px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.s-label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,4.5rem);font-weight:300;line-height:1.08;color:var(--white)}
+.s-title em{font-style:italic;color:var(--gold)}
+
+/* ── ABOUT ── */
+#about{background:var(--bg);position:relative;overflow:hidden}
+.about-glow{position:absolute;top:20%;left:30%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,197,71,.04) 0%,transparent 70%);pointer-events:none}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:8rem;margin-top:6rem;align-items:center}
+
+/* 3D CARD AREA */
+.card3d-wrap{position:relative;perspective:1000px}
+.card3d{width:100%;aspect-ratio:4/5;background:var(--bg3);border:1px solid var(--border2);border-radius:16px;position:relative;transform-style:preserve-3d;transition:transform .08s ease-out;overflow:hidden;cursor:none}
+.card3d-glow{position:absolute;inset:0;border-radius:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+.card3d-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem}
+.card-initials{font-family:'Cormorant Garamond',serif;font-size:9rem;font-weight:300;font-style:italic;color:var(--gold);opacity:.5;line-height:1;margin-bottom:1.5rem;transform:translateZ(20px)}
+.card-name-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transform:translateZ(10px)}
+.card3d-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(240,236,228,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,236,228,.03) 1px,transparent 1px);background-size:40px 40px;border-radius:16px}
+.float-chip{position:absolute;padding:1rem 1.5rem;border-radius:12px;font-size:12px;font-weight:700;backdrop-filter:blur(10px);border:1px solid var(--border2)}
+.chip1{top:-1.5rem;right:-1.5rem;background:rgba(232,197,71,.15);color:var(--gold);border-color:rgba(232,197,71,.3)}
+.chip2{bottom:-1.5rem;left:-1.5rem;background:rgba(13,13,20,.9);color:var(--white)}
+.chip3{top:40%;right:-2rem;background:rgba(13,13,20,.9);color:var(--muted);font-weight:400;font-size:11px}
+
+.about-text{}
+.about-lead{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.55;margin-bottom:2rem}
+.about-body{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1.25rem}
+.about-body strong{color:var(--white);font-weight:500}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:3rem;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pillar{background:var(--bg2);padding:1.5rem;transition:background .3s,transform .2s;cursor:none;position:relative;overflow:hidden}
+.pillar::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,197,71,.06),transparent);opacity:0;transition:opacity .3s}
+.pillar:hover{background:var(--bg3)}
+.pillar:hover::before{opacity:1}
+.p-icon{font-size:1.5rem;margin-bottom:.6rem}
+.p-title{font-size:12px;font-weight:700;color:var(--white);margin-bottom:.3rem;letter-spacing:.05em}
+.p-desc{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2)}
+.exp-list{margin-top:6rem;position:relative}
+.exp-list::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(232,197,71,.1))}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:4rem;padding:4.5rem 0 4.5rem 3.5rem;border-bottom:1px solid var(--border);position:relative;transition:opacity .7s,transform .7s;opacity:0;transform:translateY(24px)}
+.exp-item.vis{opacity:1;transform:none}
+.exp-item::before{content:'';position:absolute;left:-4px;top:5rem;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--bg2);box-shadow:0 0 16px rgba(232,197,71,.6)}
+.exp-period{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.exp-co{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--white);margin-bottom:.2rem}
+.exp-loc{font-size:11px;color:var(--muted)}
+.exp-role{font-size:18px;font-weight:700;color:var(--white);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.badge{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(232,197,71,.4);color:var(--gold);border-radius:50px}
+.exp-bul{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin:1rem 0 2rem}
+.exp-bul li{font-size:13px;color:var(--muted);padding-left:1.5rem;position:relative;line-height:1.7}
+.exp-bul li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:1px;background:var(--gold)}
+.kpis{display:flex;gap:.75rem;flex-wrap:wrap}
+.kpi{padding:.45rem 1rem;border:1px solid var(--border2);border-radius:50px;font-size:12px;color:var(--white);display:flex;align-items:baseline;gap:.4rem}
+.kpi strong{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold)}
+
+/* ── PROJECTS 3D ── */
+#projects{background:var(--bg);overflow:hidden}
+.proj-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:6rem}
+.proj-intro p{font-size:14px;color:var(--muted);line-height:1.85;align-self:end}
+.proj-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.proj-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden;transition:border-color .4s,transform .08s ease-out;transform-style:preserve-3d;perspective:800px;cursor:none}
+.proj-card:hover{border-color:rgba(232,197,71,.25)}
+.proj-shine{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,197,71,.1) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj-card:hover .proj-shine{opacity:1}
+.proj-num{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;color:rgba(232,197,71,.1);line-height:1;margin-bottom:1.5rem;transition:color .4s}
+.proj-card:hover .proj-num{color:rgba(232,197,71,.2)}
+.proj-tag{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;color:var(--white);line-height:1.3;margin-bottom:.9rem}
+.proj-desc{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:2rem}
+.proj-metrics{display:flex;flex-direction:column;gap:.6rem}
+.proj-m{display:flex;align-items:baseline;gap:.5rem}
+.proj-mnum{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--white)}
+.proj-mlbl{font-size:11px;color:var(--muted)}
+
+/* ── SKILLS 3D ORBIT ── */
+#skills{background:var(--bg2);position:relative;overflow:hidden}
+#skillCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.skills-content{position:relative;z-index:2}
+.skills-two{display:grid;grid-template-columns:1fr 1.4fr;gap:8rem;margin-top:6rem;align-items:start}
+.skill-groups{display:flex;flex-direction:column;gap:2.5rem}
+.sg-name{font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{font-size:11px;font-weight:500;padding:.45rem 1.1rem;border:1px solid var(--border);border-radius:50px;color:var(--white);transition:all .25s;cursor:none}
+.pill:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 20px rgba(232,197,71,.15)}
+
+/* FORMATION */
+#formation{background:var(--bg)}
+.form-cards{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:6rem}
+.form-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:3.5rem;position:relative;overflow:hidden;transition:border-color .4s,transform .08s ease-out;transform-style:preserve-3d;cursor:none}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent)}
+.form-card:hover{border-color:rgba(232,197,71,.25)}
+.form-yr{font-family:'Cormorant Garamond',serif;font-size:8rem;font-weight:300;color:var(--gold);opacity:.06;position:absolute;bottom:-1.5rem;right:2rem;line-height:1}
+.form-period{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.form-school{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--white);line-height:1.25;margin-bottom:.5rem}
+.form-deg{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.form-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 12px;border-radius:50px;background:rgba(232,197,71,.1);color:var(--gold);border:1px solid rgba(232,197,71,.2)}
+
+/* LANGUAGES */
+#languages{background:var(--bg2)}
+.lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:6rem}
+.lang-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:2.5rem;transition:border-color .4s,transform .08s ease-out;transform-style:preserve-3d;cursor:none;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,border-color .4s}
+.lang-card.vis{opacity:1;transform:translateY(0)}
+.lang-card:hover{border-color:rgba(232,197,71,.2)}
+.lang-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);margin-bottom:.2rem}
+.lang-lvl{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.75rem}
+.lang-bar{height:1px;background:var(--border2);position:relative;overflow:visible}
+.lang-fill{position:absolute;top:0;left:0;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.lang-card.vis .lang-fill{transform:scaleX(1)}
+.lang-glow{position:absolute;top:-4px;right:0;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);opacity:0;transition:opacity 1.5s .2s}
+.lang-card.vis .lang-glow{opacity:1}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg);position:relative;overflow:hidden;padding:14rem 3.5rem;text-align:center}
+#contactCanvas{position:absolute;inset:0;width:100%;height:100%}
+.contact-content{position:relative;z-index:2}
+.avail{display:inline-flex;align-items:center;gap:.6rem;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse3 2s infinite}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:300;line-height:1.0;color:var(--white);margin-bottom:2rem}
+.c-title em{font-style:italic;color:var(--gold)}
+.c-sub{font-size:15px;color:var(--muted);max-width:480px;margin:0 auto 4rem;line-height:1.85}
+.ctas{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-g{display:inline-flex;align-items:center;gap:.5rem;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;transition:all .35s;position:relative;overflow:hidden;cursor:none}
+.btn-g::before{content:'';position:absolute;inset:0;border-radius:50px;background:var(--white);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:0}
+.btn-g span{position:relative;z-index:1}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{color:var(--bg)}
+.btn-gold:hover::before{transform:scaleX(1);background:var(--white)}
+.btn-out{background:transparent;color:var(--white);border:1px solid var(--border2)}
+.btn-out:hover::before{transform:scaleX(1);background:var(--bg3)}
+.btn-out:hover{color:var(--white)}
+.footer{margin-top:8rem;padding-top:2rem;border-top:1px solid var(--border);font-size:10px;letter-spacing:.2em;color:rgba(240,236,228,.2);text-transform:uppercase}
+
+/* ANIMATIONS */
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes pulse3{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4)}60%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:900px){
+  body{cursor:auto}
+  #cur,#cur2{display:none}
+  nav{padding:1.25rem 1.5rem}
+  .nav-links{display:none}
+  .ham{display:flex}
+  section{padding:6rem 1.5rem}
+  #hero{padding:0 1.5rem 4rem}
+  .hero-title{font-size:clamp(3rem,14vw,5rem)}
+  .hero-title .sub{padding-left:1.5rem}
+  .hero-row{flex-direction:column;gap:2rem;align-items:flex-start}
+  .hero-metrics{gap:2rem;flex-wrap:wrap}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .card3d{max-height:280px}
+  .card-initials{font-size:5rem}
+  .pillars{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:1rem;padding-left:2.5rem}
+  .proj-cards{grid-template-columns:1fr}
+  .proj-intro{grid-template-columns:1fr}
+  .skills-two{grid-template-columns:1fr;gap:3rem}
+  .form-cards{grid-template-columns:1fr}
+  .lang-grid{grid-template-columns:1fr}
+  #skillCanvas{display:none}
+  .scroll-hint{display:none}
+}
+.ham{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer}
+.ham span{display:block;width:22px;height:1px;background:var(--white)}
+@media(max-width:900px){.ham{display:flex}.nav-links.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(6,6,10,.97);padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);backdrop-filter:blur(20px)}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">Philippine Labesse</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">P. Labesse</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeM()">Profil</a></li>
+    <li><a href="#experience" onclick="closeM()">Expériences</a></li>
+    <li><a href="#projects" onclick="closeM()">Projets</a></li>
+    <li><a href="#skills" onclick="closeM()">Compétences</a></li>
+    <li><a href="#contact" class="nav-cta" onclick="closeM()">Contact</a></li>
+  </ul>
+  <button class="ham" id="ham" onclick="toggleM()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="canvas3d"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Marketing · Brand Strategy · Communication Digitale</div>
+    <h1 class="hero-title">Philip<em>pine</em><span class="sub">Labesse</span></h1>
+    <div class="hero-row">
+      <p class="hero-bio">Profil bilingue, formée en Music Business à Dublin. Je construis des marques qui deviennent des mouvements culturels — avec la data et la sensibilité créative.</p>
+      <div class="hero-metrics">
+        <div><div class="metric-num" data-count="538">0</div><div class="metric-lbl">K vues YouTube</div></div>
+        <div><div class="metric-num" data-count="20">0</div><div class="metric-lbl">campagnes déployées</div></div>
+        <div><div class="metric-num" data-count="18">0</div><div class="metric-lbl">K nouveaux abonnés</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-lbl">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <div class="m-item"><span class="m-dot"></span>Marketing Digital</div>
+    <div class="m-item"><span class="m-dot"></span>Brand Strategy</div>
+    <div class="m-item"><span class="m-dot"></span>Content Strategy</div>
+    <div class="m-item"><span class="m-dot"></span>Croissance d'Audience</div>
+    <div class="m-item"><span class="m-dot"></span>Campagnes Paid & Organic</div>
+    <div class="m-item"><span class="m-dot"></span>Analyse KPI</div>
+    <div class="m-item"><span class="m-dot"></span>Music Industry</div>
+    <div class="m-item"><span class="m-dot"></span>Community Building</div>
+    <div class="m-item"><span class="m-dot"></span>Marketing Digital</div>
+    <div class="m-item"><span class="m-dot"></span>Brand Strategy</div>
+    <div class="m-item"><span class="m-dot"></span>Content Strategy</div>
+    <div class="m-item"><span class="m-dot"></span>Croissance d'Audience</div>
+    <div class="m-item"><span class="m-dot"></span>Campagnes Paid & Organic</div>
+    <div class="m-item"><span class="m-dot"></span>Analyse KPI</div>
+    <div class="m-item"><span class="m-dot"></span>Music Industry</div>
+    <div class="m-item"><span class="m-dot"></span>Community Building</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-glow"></div>
+  <div class="s-label rv">Profil</div>
+  <div class="about-grid">
+    <div class="card3d-wrap rv">
+      <div class="card3d" id="card3d">
+        <div class="card3d-lines"></div>
+        <div class="card3d-glow" id="cardGlow"></div>
+        <div class="card3d-inner">
+          <div class="card-initials">PL</div>
+          <div class="card-name-tag">Philippine Labesse</div>
+        </div>
+      </div>
+      <div class="float-chip chip1">Disponible Sept. 2026</div>
+      <div class="float-chip chip2">🎯 Marketing & Brand Strategy</div>
+      <div class="float-chip chip3">📍 Paris · Bilingue FR/EN</div>
+    </div>
+    <div class="about-text">
+      <h2 class="s-title rv">Au croisement du <em>créatif</em><br>et du stratégique</h2>
+      <p class="about-lead rv">Je ne vends pas un produit. Je construis une audience qui croit en une marque.</p>
+      <p class="about-body rv">Après un bachelor <strong>Music Business à BIMM University (Dublin)</strong>, j'ai travaillé en agence de promotion, en label indépendant, et lancé mon propre podcast. Trois environnements très différents, un fil rouge : <strong>mettre l'audience au centre de chaque décision créative.</strong></p>
+      <p class="about-body rv">Chez Victorieux Label, j'ai piloté un lancement d'EP de A à Z. <strong>+538K vues, +18K abonnés</strong> — construits par une stratégie organique ultra-ciblée, sans budget major.</p>
+      <div class="pillars rv">
+        <div class="pillar"><div class="p-icon">🎯</div><div class="p-title">Content Strategy</div><div class="p-desc">Narratives qui engagent sur la durée</div></div>
+        <div class="pillar"><div class="p-icon">📊</div><div class="p-title">Data-driven</div><div class="p-desc">KPIs, analytics, itération continue</div></div>
+        <div class="pillar"><div class="p-icon">🎵</div><div class="p-title">Culture musicale</div><div class="p-desc">Sensibilité créative de l'intérieur</div></div>
+        <div class="pillar"><div class="p-icon">🌍</div><div class="p-title">Vision internationale</div><div class="p-desc">Dublin, Paris, bilingue FR/EN</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-label rv">Expériences</div>
+  <h2 class="s-title rv">Parcours professionnel</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div><div class="exp-period">Sept. 2025 — Présent</div><div class="exp-co">Victorieux Label</div><div class="exp-loc">Paris, France</div></div>
+      <div>
+        <div class="exp-role">Chef de Projet <span class="badge">Stage → Freelance</span></div>
+        <ul class="exp-bul">
+          <li>Coordination du lancement d'un EP : 5 titres, 3 clips, 5 live sessions — de la production à la sortie</li>
+          <li>Développement et exécution de stratégies marketing sur Instagram, TikTok, YouTube et paid media</li>
+          <li>Pilotage de la stratégie de contenu et de croissance d'audience avec fort engagement organique</li>
+          <li>Gestion des plannings, parties prenantes, budgets et dossiers de crédit d'impôt</li>
+          <li>Suivi des KPIs, analyses d'audience et optimisation continue des campagnes</li>
+        </ul>
+        <div class="kpis"><div class="kpi"><strong>+10K</strong> YouTube</div><div class="kpi"><strong>+8K</strong> Instagram</div><div class="kpi"><strong>+538K</strong> vues</div></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div><div class="exp-period">Mars 2025 — Présent</div><div class="exp-co">Early Podcast</div><div class="exp-loc">Irlande / France</div></div>
+      <div>
+        <div class="exp-role">Fondatrice & Animatrice <span class="badge">Création</span></div>
+        <ul class="exp-bul">
+          <li>Création et diffusion de contenus sur YouTube, Spotify, Instagram et TikTok</li>
+          <li>2K–3K vues par contenu grâce à des stratégies organiques maîtrisées</li>
+          <li>Développement de partenariats vers une plateforme communautaire</li>
+          <li>Gestion complète : stratégie, booking invités, distribution multiplateforme</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div><div class="exp-period">Fév. — Avr. 2024</div><div class="exp-co">Moshpit Media Agency</div><div class="exp-loc">Dublin, Irlande</div></div>
+      <div>
+        <div class="exp-role">Campagnes Digitales <span class="badge">Stage</span></div>
+        <ul class="exp-bul">
+          <li>Déploiement de plus de 20 campagnes digitales autour de sorties artistiques</li>
+          <li>Promotion d'artistes auprès de blogs et médias spécialisés</li>
+          <li>Coordination interne pour aligner objectifs et livrables multi-canaux</li>
+        </ul>
+        <div class="kpis"><div class="kpi"><strong>20+</strong> campagnes déployées</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-intro">
+    <div>
+      <div class="s-label rv">Projets phares</div>
+      <h2 class="s-title rv">Ce que j'ai <em>construit</em></h2>
+    </div>
+    <p class="rv">Trois projets, trois contextes différents. Une seule constante : des résultats concrets construits à partir d'une stratégie créative pensée pour durer.</p>
+  </div>
+  <div class="proj-cards rv">
+    <div class="proj-card" data-tilt>
+      <div class="proj-shine"></div>
+      <div class="proj-num">01</div>
+      <div class="proj-tag">Label indépendant · Marketing digital</div>
+      <h3 class="proj-title">Lancement EP Victorieux Label</h3>
+      <p class="proj-desc">Stratégie digitale complète, coordination artistique, déploiement paid & organique sur 4 plateformes. Sans major. Sans budget massif.</p>
+      <div class="proj-metrics">
+        <div class="proj-m"><span class="proj-mnum">+538K</span><span class="proj-mlbl">vues YouTube</span></div>
+        <div class="proj-m"><span class="proj-mnum">+18K</span><span class="proj-mlbl">nouveaux abonnés</span></div>
+      </div>
+    </div>
+    <div class="proj-card" data-tilt>
+      <div class="proj-shine"></div>
+      <div class="proj-num">02</div>
+      <div class="proj-tag">Podcast · Community Building</div>
+      <h3 class="proj-title">Early Podcast</h3>
+      <p class="proj-desc">Créé et distribué de zéro sur 4 plateformes. Spotlight sur les artistes et professionnels de la musique émergents.</p>
+      <div class="proj-metrics">
+        <div class="proj-m"><span class="proj-mnum">2-3K</span><span class="proj-mlbl">vues par contenu</span></div>
+        <div class="proj-m"><span class="proj-mnum">4</span><span class="proj-mlbl">plateformes</span></div>
+      </div>
+    </div>
+    <div class="proj-card" data-tilt>
+      <div class="proj-shine"></div>
+      <div class="proj-num">03</div>
+      <div class="proj-tag">Agence · Campagnes multi-artistes</div>
+      <h3 class="proj-title">Moshpit Media — 20+ campagnes</h3>
+      <p class="proj-desc">Promotion artistique, relations presse blogs & médias, coordination multi-canaux en environnement agence internationale à Dublin.</p>
+      <div class="proj-metrics">
+        <div class="proj-m"><span class="proj-mnum">20+</span><span class="proj-mlbl">campagnes déployées</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <canvas id="skillCanvas"></canvas>
+  <div class="skills-content">
+    <div class="s-label rv">Compétences</div>
+    <h2 class="s-title rv">Expertise <em>&</em> outils</h2>
+    <div class="skills-two">
+      <div class="rv">
+        <p style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:2rem">De la stratégie au reporting, en passant par la création de contenu — une vision complète de l'écosystème marketing digital.</p>
+        <p style="font-size:14px;color:var(--muted);line-height:1.9">Formée en Music Business, j'apporte une sensibilité culturelle rare dans un profil marketing orienté performance.</p>
+      </div>
+      <div class="skill-groups">
+        <div class="rv">
+          <div class="sg-name">Stratégie & Marketing</div>
+          <div class="pills"><span class="pill">Stratégie de contenu</span><span class="pill">Brand strategy</span><span class="pill">Gestion de campagnes</span><span class="pill">Email marketing</span><span class="pill">Développement d'audience</span><span class="pill">Relations presse</span><span class="pill">Community building</span></div>
+        </div>
+        <div class="rv">
+          <div class="sg-name">Data & Performance</div>
+          <div class="pills"><span class="pill">Google Analytics</span><span class="pill">Meta Ads</span><span class="pill">Google Ads</span><span class="pill">Analyse KPI</span><span class="pill">A/B testing</span><span class="pill">Reporting</span></div>
+        </div>
+        <div class="rv">
+          <div class="sg-name">Outils & Production</div>
+          <div class="pills"><span class="pill">Notion</span><span class="pill">Mailchimp</span><span class="pill">Microsoft Office</span><span class="pill">CRM</span><span class="pill">Coordination de projet</span><span class="pill">Budget & financement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="s-label rv">Formation</div>
+  <h2 class="s-title rv">Parcours académique</h2>
+  <div class="form-cards">
+    <div class="form-card rv" id="fcard1">
+      <div class="form-yr">25</div>
+      <div class="form-period">2022 — 2025</div>
+      <div class="form-school">BIMM University<br>Dublin, Irlande</div>
+      <div class="form-deg">Bachelor's Degree · Music Business<br>Spécialisation Marketing Digital</div>
+      <span class="form-tag">Mention Bien</span>
+    </div>
+    <div class="form-card rv" id="fcard2">
+      <div class="form-yr">19</div>
+      <div class="form-period">2016 — 2019</div>
+      <div class="form-school">École Diagonale<br>Paris, France</div>
+      <div class="form-deg">Baccalauréat Littéraire</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="s-label rv">Langues</div>
+  <div class="lang-grid">
+    <div class="lang-card" id="lc1"><div class="lang-name">Français</div><div class="lang-lvl">Langue maternelle</div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div><div class="lang-glow"></div></div></div>
+    <div class="lang-card" id="lc2"><div class="lang-name">Anglais</div><div class="lang-lvl">Bilingue · 3 ans à Dublin</div><div class="lang-bar"><div class="lang-fill" style="width:97%"></div><div class="lang-glow"></div></div></div>
+    <div class="lang-card" id="lc3"><div class="lang-name">Espagnol</div><div class="lang-lvl">Intermédiaire</div><div class="lang-bar"><div class="lang-fill" style="width:55%"></div><div class="lang-glow"></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <canvas id="contactCanvas"></canvas>
+  <div class="contact-content">
+    <div class="avail rv"><div class="avail-dot"></div>Disponible à partir de septembre 2026</div>
+    <h2 class="c-title rv">Construisons<br>quelque chose <em>ensemble.</em></h2>
+    <p class="c-sub rv">Ouverte aux opportunités en marketing, stratégie de marque et communication — Paris ou international.</p>
+    <div class="ctas rv">
+      <a href="mailto:labessephilippine@gmail.com" class="btn-g btn-gold"><span>✉ labessephilippine@gmail.com</span></a>
+      <a href="https://linkedin.com/in/philippine-labesse-a3b0a419a" target="_blank" class="btn-g btn-out"><span>LinkedIn ↗</span></a>
+      <a href="tel:+33617993975" class="btn-g btn-out"><span>+33 6 17 99 39 75</span></a>
+    </div>
+    <div class="footer rv">© 2026 Philippine Labesse · Paris, France</div>
+  </div>
+</section>
+
+<script>
+// ── LOADER ──
+const bar = document.getElementById('loaderBar');
+const pct = document.getElementById('loaderPct');
+const loader = document.getElementById('loader');
+let p = 0;
+const iv = setInterval(() => {
+  p += Math.random() * 18;
+  if (p >= 100) { p = 100; clearInterval(iv); }
+  bar.style.width = p + '%';
+  pct.textContent = Math.floor(p) + '%';
+  if (p === 100) setTimeout(() => {
+    loader.style.transition = 'opacity .8s';
+    loader.style.opacity = '0';
+    setTimeout(() => { loader.style.display = 'none'; initCounters(); }, 800);
+  }, 300);
+}, 80);
+
+// ── CURSOR ──
+const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+(function anim(){ fx += (mx-fx)*.11; fy += (my-fy)*.11; cur2.style.left = fx+'px'; cur2.style.top = fy+'px'; requestAnimationFrame(anim); })();
+
+// ── NAV ──
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', scrollY > 60); });
+function toggleM(){ document.getElementById('navLinks').classList.toggle('open'); }
+function closeM(){ document.getElementById('navLinks').classList.remove('open'); }
+
+// ── HERO 3D CANVAS (particle field + floating shapes) ──
+(function(){
+  const c = document.getElementById('canvas3d');
+  const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+  if(!gl){ fallbackCanvas(c); return; }
+
+  function fallbackCanvas(c){
+    const ctx = c.getContext('2d');
+    let w,h,pts,animId;
+    function resize(){ w=c.width=c.offsetWidth; h=c.height=c.offsetHeight; }
+    function initPts(){ pts=[]; for(let i=0;i<120;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5}); }
+    let hmx=w/2,hmy=h/2;
+    document.addEventListener('mousemove',e=>{ hmx=e.clientX; hmy=e.clientY; });
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      pts.forEach(p=>{
+        p.x+=p.vx+(hmx/w-.5)*.15;
+        p.y+=p.vy+(hmy/h-.5)*.15;
+        if(p.x<0)p.x=w; if(p.x>w)p.x=0;
+        if(p.y<0)p.y=h; if(p.y>h)p.y=0;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(232,197,71,.35)'; ctx.fill();
+      });
+      pts.forEach((a,i)=>{ pts.slice(i+1).forEach(b=>{ const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy); if(d<100){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.strokeStyle=`rgba(232,197,71,${.12*(1-d/100)})`; ctx.lineWidth=.5; ctx.stroke(); } }); });
+      animId=requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',()=>{ cancelAnimationFrame(animId); resize(); initPts(); draw(); });
+    resize(); initPts(); draw();
+  }
+  fallbackCanvas(c);
+})();
+
+// ── ABOUT 3D CARD TILT ──
+const card3d = document.getElementById('card3d');
+const cardGlow = document.getElementById('cardGlow');
+if(card3d){
+  card3d.addEventListener('mousemove', e => {
+    const r = card3d.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card3d.style.transform = `perspective(1000px) rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`;
+    cardGlow.style.background = `radial-gradient(circle at ${e.clientX-r.left}px ${e.clientY-r.top}px, rgba(232,197,71,.18) 0%, transparent 60%)`;
+    cardGlow.style.opacity = '1';
+  });
+  card3d.addEventListener('mouseleave', () => {
+    card3d.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale(1)';
+    cardGlow.style.opacity = '0';
+  });
+}
+
+// ── PROJECT CARDS TILT + SHINE ──
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  const shine = card.querySelector('.proj-shine');
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const rx = (y - 0.5) * -12;
+    const ry = (x - 0.5) * 12;
+    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+    card.style.transition = 'transform .08s ease-out, border-color .4s';
+    if(shine){ shine.style.setProperty('--mx', (x*100)+'%'); shine.style.setProperty('--my', (y*100)+'%'); }
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s ease-out, border-color .4s';
+  });
+});
+
+// Formation cards tilt
+document.querySelectorAll('.form-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// Lang cards tilt
+document.querySelectorAll('.lang-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(0px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// ── SKILLS CANVAS — floating orbs ──
+(function(){
+  const c = document.getElementById('skillCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  let w,h,orbs;
+  function resize(){ w=c.width=c.offsetWidth; h=c.height=c.offsetHeight; }
+  function initOrbs(){ orbs=[]; for(let i=0;i<8;i++) orbs.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*120+60,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,hue:Math.random()<.7?51:12}); }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    orbs.forEach(o=>{
+      o.x+=o.vx; o.y+=o.vy;
+      if(o.x<-o.r)o.x=w+o.r; if(o.x>w+o.r)o.x=-o.r;
+      if(o.y<-o.r)o.y=h+o.r; if(o.y>h+o.r)o.y=-o.r;
+      const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0,`hsla(${o.hue},80%,55%,.07)`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{ resize(); initOrbs(); });
+  resize(); initOrbs(); draw();
+})();
+
+// ── CONTACT CANVAS — particles ──
+(function(){
+  const c = document.getElementById('contactCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  let w,h,pts;
+  function resize(){ w=c.width=c.offsetWidth; h=c.height=c.offsetHeight; }
+  function init(){ pts=[]; for(let i=0;i<60;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2}); }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1; ctx.beginPath(); ctx.arc(p.x,p.y,.8,0,Math.PI*2); ctx.fillStyle='rgba(232,197,71,.3)'; ctx.fill(); });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{ resize(); init(); });
+  resize(); init(); draw();
+})();
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const d = e.target.dataset.delay || 0;
+      setTimeout(() => e.target.classList.add('vis'), +d);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold:.1, rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+document.querySelectorAll('.exp-item').forEach((el,i) => { el.dataset.delay = i*150; obs.observe(el); });
+document.querySelectorAll('.lang-card').forEach((el,i) => { el.dataset.delay = i*120; obs.observe(el); });
+
+// ── HERO PARALLAX ──
+window.addEventListener('scroll', () => {
+  const y = scrollY;
+  const t = document.querySelector('.hero-title');
+  if(t) t.style.transform = `translateY(${y*.12}px)`;
+});
+
+// ── COUNT-UP ──
+function initCounters(){
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count;
+    let current = 0;
+    const step = target / 60;
+    const iv = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current);
+      if(current >= target){ el.textContent = target; clearInterval(iv); }
+    }, 25);
+  });
+}
+
+// ── MAGNETIC BUTTONS ──
+document.querySelectorAll('.btn-g, .nav-cta').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * .22;
+    const y = (e.clientY - r.top - r.height/2) * .22;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// ── ACTIVE NAV ──
+const sects = document.querySelectorAll('section[id]');
+const nlinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sects.forEach(s => { if(scrollY >= s.offsetTop - 200) cur = s.id; });
+  nlinks.forEach(a => { a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--white)' : ''; });
+});
+</script>
+</body>
+</html>
